@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Score Update</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="card">
+        <h1>Admin Score Update</h1>
+
+        <label>Team A Runs:</label>
+        <input id="teamA" type="number">
+
+        <label>Team B Runs:</label>
+        <input id="teamB" type="number">
+
+        <label>Overs:</label>
+        <input id="overs" type="text">
+
+        <label>Wickets:</label>
+        <input id="wickets" type="number">
+
+        <button id="updateBtn">Update Score</button>
+    </div>
+
+    <script type="module">
+        import { scoreRef } from "./firebase-config.js";
+        import { update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        document.getElementById("updateBtn").onclick = () => {
+            update(scoreRef, {
+                teamA: Number(teamA.value),
+                teamB: Number(teamB.value),
+                overs: overs.value,
+                wickets: Number(wickets.value)
+            });
+            alert("Score updated!");
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Cricket Score</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="card">
+        <h1>🏏 Live Cricket Score</h1>
+
+        <p>Team A: <span id="teamA"></span></p>
+        <p>Team B: <span id="teamB"></span></p>
+        <p>Overs: <span id="overs"></span></p>
+        <p>Wickets: <span id="wickets"></span></p>
+    </div>
+
+    <script type="module">
+        import { scoreRef } from "./firebase-config.js";
+        import { onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        onValue(scoreRef, snap => {
+            const data = snap.val();
+            document.getElementById("teamA").innerText = data.teamA;
+            document.getElementById("teamB").innerText = data.teamB;
+            document.getElementById("overs").innerText = data.overs;
+            document.getElementById("wickets").innerText = data.wickets;
+        });
+    </script>
+</body>
+</html>
